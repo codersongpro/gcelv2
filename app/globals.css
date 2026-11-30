@@ -389,3 +389,61 @@ kbd { display: inline-block; min-width: 32px; text-align: center; padding: 4px 9
 .pv-goals { font-size: clamp(16px, 1.6vw, 26px); display: grid; gap: 8px; }
 .pv-goals .ic { font-size: .9em; }
 .task-body { align-content: start; }
+
+/* ── 강의 슬라이드쇼: 화면 가로·세로 중 작은 쪽에 맞춰 글자 크기를 정한다 ── */
+.pv-stage { font-size: calc(clamp(16px, min(1.55vw, 2.75vh), 36px) * var(--fit, 1)); }
+.pv-stage .pv-kicker { font-size: 0.8em; }
+.pv-cover h1 { font-size: 3.2em; }
+.pv-sub { font-size: 1.25em; }
+.pv-pill { font-size: 1.2em !important; }
+.pv-tools .chip { font-size: 0.9em; }
+.pv-tools .btn { font-size: 0.85em; }
+.pv-para { font-size: 1.5em; }
+.pv-text { max-width: 1500px; }
+.pv-list { font-size: 1.15em; }
+.pv-h2 { font-size: 2.1em; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+.pv-lead { font-size: 1em; color: var(--muted); margin: 0.4em 0 0.8em; }
+.pv-wide { max-width: 1600px; width: 100%; margin: 0 auto; }
+.pv-stats { display: flex; flex-wrap: wrap; gap: 1em; justify-content: center; }
+.pv-stats div { background: var(--bg-soft); border-radius: 18px; padding: 0.5em 1.1em; display: grid; justify-items: center; min-width: 6em; }
+.pv-stats b { font-size: 2.6em; line-height: 1.1; color: var(--accent); }
+.pv-stats span { font-size: 0.9em; color: var(--ink-2); font-weight: 600; }
+.pv .dots { transform: scale(1.6); }
+.pv-grid3 { display: grid; gap: 0.8em; grid-template-columns: repeat(auto-fit, minmax(16em, 1fr)); margin-top: 0.8em; }
+.pv-tile { border: 2px solid var(--line); border-radius: 18px; padding: 0.8em 1em; display: grid; grid-template-columns: auto 1fr; gap: 0.2em 0.6em; align-items: center; }
+.pv-tile b { font-size: 1.25em; }
+.pv-tile p { grid-column: 1 / -1; font-size: 1em; color: var(--ink-2); }
+.pv-num { width: 1.8em; height: 1.8em; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 800; }
+.pv-tile:nth-child(4n+2) .pv-num { background: var(--g-red); }
+.pv-tile:nth-child(4n+3) .pv-num { background: var(--g-yellow); color: var(--ink); }
+.pv-tile:nth-child(4n+4) .pv-num { background: var(--g-green); }
+.pv-split { display: grid; gap: 1em; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .pv-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.pv-panel { border: 2px solid var(--line); border-radius: 18px; padding: 0.8em 1.1em; }
+.pv-panel.tint { background: var(--tint); border-color: transparent; }
+.pv-panel-h { display: block; font-size: 1em; margin-bottom: 0.5em; color: var(--accent); }
+/* 작업 슬라이드 */
+.pv-task { display: grid; gap: 1.2em; grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 1700px; margin: 0 auto; align-items: start; }
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) { .pv-task { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+.pv-goals { font-size: 1.25em; line-height: 1.45; padding-left: 1.1em; gap: 0.45em; }
+.pv-goals .ic { font-size: 0.92em; padding: 0 0.25em; }
+.pv-copies { display: grid; gap: 0.4em; margin-top: 0.9em; }
+.pv .copy-row pre { font-size: 1.05em; }
+.pv .copy-btn { font-size: 0.75em; min-height: 2.2em; }
+.pv-task-side { border-radius: 20px; background: var(--bg-soft); padding: 1em 1.2em; min-height: 12em; display: grid; align-content: start; }
+.pv-task-side.open { background: var(--tint); }
+.pv-task-side .pv-list { font-size: 1.05em; }
+.pv-reveal { align-self: center; justify-self: center; display: grid; justify-items: center; gap: 0.3em; border: 2px dashed var(--line); background: #fff; border-radius: 18px; padding: 1em 1.6em; font-size: 1.15em; font-weight: 800; color: var(--ink-2); cursor: pointer; margin-top: 2em; }
+.pv-reveal span { font-size: 1.6em; }
+.pv-reveal small { font-size: 0.65em; color: var(--muted); font-weight: 600; }
+.pv-note { font-size: 0.95em; }
+/* 문제 슬라이드 */
+.pv-q { max-width: 1600px; }
+.pv-stem { font-size: 1.5em; }
+.pv-opt { font-size: 1.2em; }
+.pv-opts.five { grid-template-columns: minmax(0, 1fr); }
+.pv-q-actions { font-size: 1em; }
+.pv-q-actions .btn { font-size: 0.9em; }
+.pv-explain { font-size: 1.1em; }
+.pv-multi { margin-left: 0.6em; background: var(--red-tint); color: var(--red); border-radius: 999px; padding: 0.1em 0.6em; }
+.pv-tile { align-content: start; }

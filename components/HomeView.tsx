@@ -48,6 +48,7 @@ export default function HomeView() {
             </p>
             <div className="cta">
               <Link className="btn" href="/ch/1">01장부터 시작하기 →</Link>
+              <Link className="btn ghost" href="/present">▶ 강의 슬라이드쇼</Link>
               <Link className="btn ghost" href="/exam">모의고사 바로 보기</Link>
             </div>
             <div className="rail" aria-hidden style={{ maxWidth: 420 }}><span /><span /><span /><span /></div>
@@ -144,17 +145,6 @@ export default function HomeView() {
             <h3>실제 시험 응시 안내</h3>
             <p className="small muted">공식 인증 사이트에서 Level 2 시험에 응시합니다.</p>
           </Link>
-        </div>
-      </section>
-
-      <section className="wrap section">
-        <div className="section-head"><span className="step-no">SLIDES</span><h2>발표 자료</h2></div>
-        <div className="card" style={{ padding: 22, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 16, justifyContent: "space-between" }}>
-          <div>
-            <h3 style={{ fontSize: 18 }}>Level 2 부트캠프 발표 슬라이드 (PowerPoint, 56장)</h3>
-            <p className="small muted" style={{ marginTop: 4 }}>장별 상황 · 실습 작업 1~5 · 문제와 정답 정리 · 발표자 노트 포함. Google Slides에서도 열 수 있습니다.</p>
-          </div>
-          <a className="btn" href="/downloads/gce-level2-slides.pptx" download>⬇ 슬라이드 내려받기</a>
         </div>
       </section>
 

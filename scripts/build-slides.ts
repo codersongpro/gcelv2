@@ -1,5 +1,5 @@
 // Level 2 부트캠프 발표 자료 생성기 (사이트 content/*.ts 데이터를 그대로 사용)
-// 실행: npx tsx scripts/build-slides.ts public/downloads/gce-level2-slides.pptx
+// 실행: npx tsx scripts/build-slides.ts docs/gce-level2-slides.pptx
 import pptxgen from "pptxgenjs";
 import { CARDS, LABS, cardById, type Card } from "../content/cards";
 import { questionByNo } from "../content/questions";
