@@ -33,7 +33,7 @@ const TIPS = [
   {
     no: "TIP 2",
     title: "구글 계정 언어(Language)를 한국어(Korean)로 바꾸기",
-    why: "시험용 계정은 영어로 설정되어 있을 수 있습니다. 이 연수의 실습 카드와 문항은 한국어 메뉴 이름을 기준으로 하므로, 언어를 한국어로 맞추면 메뉴를 훨씬 빨리 찾을 수 있습니다.",
+    why: "시험용 계정은 영어로 설정되어 있을 수 있습니다. 이 연수의 실습 카드와 문항은 한국어 메뉴 이름이 기준입니다. 언어를 한국어로 맞추면 메뉴를 빨리 찾습니다.",
     steps: [
       "시크릿 창에서 시험 계정으로 로그인한 상태로 myaccount.google.com에 접속합니다.",
       "Personal info(개인 정보) > General preferences for the web > Language를 누릅니다.",
