@@ -148,6 +148,17 @@ export default function HomeView() {
       </section>
 
       <section className="wrap section">
+        <div className="section-head"><span className="step-no">SLIDES</span><h2>발표 자료</h2></div>
+        <div className="card" style={{ padding: 22, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 16, justifyContent: "space-between" }}>
+          <div>
+            <h3 style={{ fontSize: 18 }}>Level 2 부트캠프 발표 슬라이드 (PowerPoint, 56장)</h3>
+            <p className="small muted" style={{ marginTop: 4 }}>장별 상황 · 실습 작업 1~5 · 문제와 정답 정리 · 발표자 노트 포함. Google Slides에서도 열 수 있습니다.</p>
+          </div>
+          <a className="btn" href="/downloads/gce-level2-slides.pptx" download>⬇ 슬라이드 내려받기</a>
+        </div>
+      </section>
+
+      <section className="wrap section">
         <div className="section-head"><span className="step-no">SCHEDULE</span><h2>하루 집중 운영 시간표</h2></div>
         <div className="card table-wrap">
           <table className="table">
