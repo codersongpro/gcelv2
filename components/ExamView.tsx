@@ -8,7 +8,7 @@ import { recordAttempts, recordExam, useStore } from "@/lib/store";
 import { MARKS, Options, Refs, sameSet, toggleSel } from "./QuestionCard";
 
 type Mode = "practice" | "exam";
-type Phase = "setup" | "run" | "done";
+type Phase = "setup" | "run" | "done" | "key";
 
 function shuffle<T>(arr: T[]) {
   const a = [...arr];
@@ -32,6 +32,7 @@ export default function ExamView() {
   const [sel, setSel] = useState<Record<number, number[]>>({});
   const [locked, setLocked] = useState<Record<number, boolean>>({});
   const [left, setLeft] = useState(0);
+  const [showAll, setShowAll] = useState(false); // 결과 화면: 틀린 문항만 / 전체 문항 해설
 
   const wrongNos = useMemo(
     () => QUESTIONS.filter((q) => state.answers[q.no] && !state.answers[q.no].ok).map((q) => q.no),
@@ -44,6 +45,7 @@ export default function ExamView() {
     setSel({});
     setLocked({});
     setCur(0);
+    setShowAll(false);
     setLeft(Math.round((SITE.examMinutes * 60 * pool.length) / QUESTIONS.length));
     setPhase("run");
     window.scrollTo({ top: 0 });
@@ -101,12 +103,36 @@ export default function ExamView() {
           </label>
           <div className="q-actions">
             <button className="btn" type="button" onClick={() => start()}>시작하기</button>
+            <button className="btn ghost" type="button" onClick={() => { setPhase("key"); window.scrollTo({ top: 0 }); }}>정답 보기</button>
             {state.exam && (
               <span className="small muted">
                 최근 결과: {state.exam.score}/{state.exam.total} ({new Date(state.exam.at).toLocaleString("ko-KR")}) · <Link href="/history">전체 기록 보기</Link>
               </span>
             )}
           </div>
+        </div>
+      </section>
+    );
+  }
+
+  // 정답 보기: 전체 문항의 정답표와 해설을 한 화면에 보여 준다(풀이 기록에는 남지 않음).
+  if (phase === "key") {
+    return (
+      <section className="wrap section">
+        <div className="card" style={{ padding: 24 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+            <h1 style={{ fontSize: 24 }}>전체 정답 ({QUESTIONS.length}문항)</h1>
+            <button className="btn ghost" type="button" onClick={() => setPhase("setup")}>← 모의고사로 돌아가기</button>
+          </div>
+          <p className="small muted" style={{ marginTop: 6 }}>번호를 누르면 해당 문항의 해설로 이동합니다.</p>
+          <AnswerTable items={QUESTIONS} />
+        </div>
+        <div className="grid" style={{ marginTop: 20 }}>
+          {QUESTIONS.map((q) => <KeyCard key={q.no} q={q} picked={[]} />)}
+        </div>
+        <div className="q-actions" style={{ justifyContent: "center", marginTop: 20 }}>
+          <button className="btn ghost" type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>↑ 맨 위로</button>
+          <button className="btn" type="button" onClick={() => setPhase("setup")}>모의고사 풀러 가기</button>
         </div>
       </section>
     );
@@ -151,24 +177,20 @@ export default function ExamView() {
           })}
         </div>
 
-        {wrong.length > 0 && (
-          <>
-            <div className="section-head" style={{ marginTop: 32 }}><h2>틀린 문항 해설</h2></div>
-            <div className="grid">
-              {wrong.map(({ q, picked }) => (
-                <article key={q.no} className="card q">
-                  <div className="q-top"><span className="q-no">문항 {q.no}</span><span className="muted small">{q.title}</span></div>
-                  <p className="q-stem">{q.stem}</p>
-                  <Options q={q} sel={picked} onToggle={() => {}} reveal />
-                  <div className="feedback no">
-                    <strong>정답 {q.answer.map((i) => MARKS[i]).join(", ")}</strong>
-                    {q.explain}
-                    <Refs q={q} />
-                  </div>
-                </article>
-              ))}
-            </div>
-          </>
+        <div className="section-head" style={{ marginTop: 32, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+          <h2>{showAll ? "전체 정답과 해설" : "틀린 문항 해설"}</h2>
+          <div className="seg" role="group" aria-label="해설 범위">
+            <button type="button" aria-pressed={!showAll} onClick={() => setShowAll(false)}>틀린 문항만 ({wrong.length})</button>
+            <button type="button" aria-pressed={showAll} onClick={() => setShowAll(true)}>정답 보기 (전체 {list.length})</button>
+          </div>
+        </div>
+        {showAll && <div className="card" style={{ padding: 16 }}><AnswerTable items={[...list].sort((x, y) => x.no - y.no)} results={results} /></div>}
+        {(showAll ? results : wrong).length > 0 ? (
+          <div className="grid" style={{ marginTop: 16 }}>
+            {(showAll ? [...results].sort((x, y) => x.q.no - y.q.no) : wrong).map(({ q, picked, ok }) => <KeyCard key={q.no} q={q} picked={picked} ok={ok} />)}
+          </div>
+        ) : (
+          <p className="muted" style={{ marginTop: 12 }}>틀린 문항이 없습니다. 전체 정답을 보려면 ‘정답 보기’를 누르세요.</p>
         )}
       </section>
     );
@@ -237,5 +259,44 @@ export default function ExamView() {
         }}>지금 제출</button></div>
       </div>
     </section>
+  );
+}
+
+// 정답표: 문항 번호와 정답을 한눈에. results가 있으면 내 답의 정오(○/×)도 함께 표시한다.
+function AnswerTable({ items, results }: { items: Question[]; results?: { q: Question; picked: number[]; ok: boolean }[] }) {
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(92px, 1fr))", gap: 8, marginTop: 12 }}>
+      {items.map((q) => {
+        const r = results?.find((x) => x.q.no === q.no);
+        return (
+          <a key={q.no} href={`#key-${q.no}`} style={{
+            display: "flex", justifyContent: "space-between", padding: "8px 10px", borderRadius: 10, textDecoration: "none",
+            border: "1px solid #dadce0", color: "inherit", background: r ? (r.ok ? "#e6f4ea" : "#fce8e6") : "#fff",
+          }}>
+            <span className="small muted">{q.no}번{r ? (r.ok ? " ○" : " ×") : ""}</span>
+            <strong>{q.answer.map((i) => MARKS[i]).join("")}</strong>
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+
+// 정답 카드: 정답 보기를 강조하고 해설·관련 실습 카드를 보여 준다. ok가 없으면 풀이 없이 정답만 보는 화면이다.
+function KeyCard({ q, picked, ok }: { q: Question; picked: number[]; ok?: boolean }) {
+  return (
+    <article id={`key-${q.no}`} className="card q" style={{ scrollMarginTop: 80 }}>
+      <div className="q-top"><span className="q-no">문항 {q.no}</span><span className="muted small">{q.title}</span></div>
+      <p className="q-stem">{q.stem}</p>
+      <Options q={q} sel={picked} onToggle={() => {}} reveal />
+      <div className={`feedback ${ok === false ? "no" : "ok"}`}>
+        <strong>
+          정답 {q.answer.map((i) => MARKS[i]).join(", ")}
+          {ok !== undefined && ` · 내 답 ${picked.length ? picked.map((i) => MARKS[i]).join(", ") : "없음"}`}
+        </strong>
+        {q.explain}
+        <Refs q={q} />
+      </div>
+    </article>
   );
 }
